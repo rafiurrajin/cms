@@ -1,27 +1,12 @@
-type err = { win: false, msg: string }
+type err = { err: true, msg: string }
 
-export type students_path = { id : number }
-export type students_req_body = never
-export type students_res_body = 
-{ win: true, prof: string, att: std_att[], pay:std_pay[], exm: std_exm[] } | err 
+import type * as T from './primitive'
 
-type std_att = {
-    date: string,
-    status: 'present' | 'absent'
+export namespace inst{
+    export type path = {id : number}
+    export type req = never
+    export type res = {inst:T.inst} | err
 }
 
-type std_pay = {
-    name: string, 
-    status: 'unpaid' | 'paid',
-    amount: number,
-    start: string,
-    end: string
-}
 
-type std_exm = {
-    name: string,
-    status: 'present' | 'absent',
-    date: string,
-    total: number,
-    obtain: number
-}
+
