@@ -1,4 +1,5 @@
-/** This file just exports the ddl that will be used by dbsetup.ts*/
+import Database from "better-sqlite3";
+
 export const ddl = `
 CREATE TABLE IF NOT EXISTS inst(
     id integer PRIMARY KEY ,
@@ -105,3 +106,15 @@ CREATE TABLE IF NOT EXISTS pay2(
 
 CREATE INDEX IF NOT EXISTS idx_pay2_enroll_fk on pay2(enroll_fk);
 `
+
+const db = new Database('./db/mydb.db');
+
+try{
+    db.exec(ddl)
+} catch (err) {
+    console.log("Found Error");
+    console.error(err);
+} finally{
+    db.close();
+}
+
