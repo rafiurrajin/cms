@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "pnpm exec tsx watch src/index.ts"
+    "dev": "pnpm exec tsx watch src/index.ts",
+    "filldb": "node src/filldb.ts"
   },
   "type": "module",
   "dependencies": {
