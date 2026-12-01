@@ -1,8 +1,15 @@
+import devtools from 'solid-devtools/vite'
 import { defineConfig } from 'vite'
 import solid from 'vite-plugin-solid'
 
 export default defineConfig({
-  plugins: [solid()],
+  plugins: [
+    devtools({
+      autoname: true,
+      locator: true
+    }),
+    solid()
+  ],
   server: {
     port: 5173,
     proxy: {
