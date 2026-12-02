@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "pnpm exec tsx watch src/index.ts",
-    "filldb": "node src/filldb.ts"
+    "filldb": "node src/dbcomm/filldb.ts"
   },
   "type": "module",
   "dependencies": {

@@ -1,7 +1,7 @@
 import Database from "better-sqlite3";
 
 /* by any chance first time so lets run ddl */
-import './ddl.ts';
+import ddl from "./ddl.ts";
 
 const db = new Database('./db/mydb.db');
 /* Refill with demo data 
@@ -10,6 +10,9 @@ dont use if db is already filed with good data !! */
 import data from "./filldata.json" with { type: "json" };
 console.table(data);
 try{
+    //DDL
+    db.exec(ddl);
+
     const inst = db.prepare('insert into inst(pass,name) values(?,?)')
     const std = db.prepare('insert into std(pass,name,prof) values(?,?,?)')
     const batch = db.prepare('insert into batch(name,inst_fk) values(?,?)')

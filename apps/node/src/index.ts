@@ -1,37 +1,31 @@
 import express from "express";
-import { db_close } from "./stmt.ts";
+import type { Request, Response, NextFunction } from "express";
 const app = express();
 
-import './ddl.ts';
-import * as hand from "./handler.ts";
+import db from "./dbcomm/db";
 
 app.use(express.json());
 
-app.get('/api/',hand._test_inst)
 
-app.get('/api/inst/:inst_id',hand.get_batch);
+// The not found handler
+app.use((_req: Request, res:Response) => {
+    res.status(404).json("Nothing found")
+})
 
-app.get('/api/std/:batchid',hand.get_std);
-
-app.get('/api/exm/:batchid',hand.get_exm);
-
-app.get('/api/att/:batchid',hand.get_att);
-
-app.get('/api/pay/:batchid',hand.get_pay);
-
-app.get('/api/exm2/:exmid',hand.get_exm2);
-
-app.get('/api/att2/:attid',hand.get_att2);
-
-app.get('/api/pay2/:payid',hand.get_pay2);
+// The internal error that COULDN'T be handled; final error handler 
+app.use((err: Error,_req: Request,res: Response, next:NextFunction) => {
+    if(res.headersSent) return next(err)
+    console.error(err)
+    res.status(500).json("There was an error in the server that could not be handled...")
+})
 
 const server = app.listen(3000, () => console.log("running on http://localhost:3000"));
 
 const terminate = () => {
     server.close(() => {
-        db_close()
+        db.close()
         console.log("Its the end")
-        process.exit(0);
+        process.exit(0)
     })
 }
 

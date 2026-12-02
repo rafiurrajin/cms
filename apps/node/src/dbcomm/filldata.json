@@ -4,10 +4,10 @@
         ["pass2","buet"]
     ],
     "std":[
-        ["pass1","mahfuz","goodboy"],
-        ["pass2","rajin","badboy"],
-        ["pass3","sajid","okboy"],
-        ["pass4","rafi","coolboy"]
+        ["pass1","mahfuz","{\"status\":\"Nice\"}"],
+        ["pass2","rajin","{\"status\":\"Nice\"}"],
+        ["pass3","sajid","{\"status\":\"Nice\"}"],
+        ["pass4","rafi","{\"status\":\"Nice\"}"]
     ],
     "batch":[
         ["c1",1],
