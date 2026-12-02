@@ -6,11 +6,12 @@ import { test } from "./routers/test";
 
 import db from "./dbcomm/db";
 import { std } from "./routers/std";
+import { Auth } from "./utils/auth";
 
 app.use(express.json());
 app.use('/api/test',test);
 // app.use('/api/admin',admin);
-app.use('/api/std', std);
+app.use('/api/std', [Auth, std]);
 
 // The not found handler
 app.use((_req: Request, res:Response) => {
