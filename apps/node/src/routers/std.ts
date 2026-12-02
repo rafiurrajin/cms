@@ -1,0 +1,55 @@
+import { Router } from "express";
+import db from "../dbcomm/db";
+export const std = Router();
+
+const getProf = db.prepare(
+    "select pubid(id) as id, name, prof from std where id = privid(:id)"
+)
+std.get('/prof/:id',(req,res) => {
+    const r = getProf.all(req.params);
+    res.status(201).json(r);
+})
+
+const getEnroll = db.prepare(
+    `select b.id, b.name
+    from enroll as e join batch as b
+    on (e.batch_fk = b.id)
+    where e.std_fk = privid(:id)`
+)
+std.get('/enroll/:id',(req,res) => {
+    const r = getEnroll.all(req.params);
+    res.status(201).json(r);
+})
+
+const getExm = db.prepare(
+    `select e.name, e.total, e.name, e.date, e2.status, e2.obtain
+    from exm2 as e2 join exm as e
+    on (e2.exm_fk = e.id)
+    where e2.enroll_fk = privid(:id)`
+)
+std.get('/exm/:id',(req,res) => {
+    const r = getExm.all(req.params);
+    res.status(201).json(r);
+})
+
+const getAtt = db.prepare(
+    `select e.date, e2.status
+    from att2 as e2 join att as e
+    on (e2.att_fk = e.id)
+    where e2.enroll_fk = privid(:id)`
+)
+std.get('/att/:id',(req,res) => {
+    const r = getAtt.all(req.params);
+    res.status(201).json(r);
+})
+
+const getPay = db.prepare(
+    `select e.name, e.amount, e.start_date, e.end_date, e2.status
+    from pay2 as e2 join pay as e
+    on (e2.pay_fk = e.id)
+    where e2.enroll_fk = privid(:id)`
+)
+std.get('/pay/:id',(req,res) => {
+    const r = getPay.all(req.params);
+    res.status(201).json(r);
+})

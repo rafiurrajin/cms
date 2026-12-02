@@ -1,11 +1,16 @@
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
 const app = express();
+// import { admin } from "./routers/inst";
+import { test } from "./routers/test";
 
 import db from "./dbcomm/db";
+import { std } from "./routers/std";
 
 app.use(express.json());
-
+app.use('/api/test',test);
+// app.use('/api/admin',admin);
+app.use('/api/std', std);
 
 // The not found handler
 app.use((_req: Request, res:Response) => {
