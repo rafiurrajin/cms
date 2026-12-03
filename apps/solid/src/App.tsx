@@ -1,24 +1,17 @@
-import { createSignal, createEffect } from 'solid-js'
+import { createSignal, Show } from 'solid-js'
+import { Statechange } from './test/statechange';
+import Std from './std';
+import Login from './login';
+import TestGround from './test/testground';
 
 const App = () => {
-  const [getD, setD] = createSignal('Nothing');
-  createEffect( () => {
-    const r = async () => {
-      try{
-        const f = await fetch('/api');
-        const d = await f.json();
-        setD(d.message);
-      } catch(e) {
-        console.error(e);
-      }
-    }
-    setTimeout(() => r(), 1500);
-  } );
-
+  const [getme, setme] = createSignal('anon');
+  const [_gettoken, _settoken] = createSignal('nothingyet');
   return (<>
-    <h1>Hello</h1>
-    <h3>It will send request to server in 1.5s then show resutls below</h3>
-    <p>{getD()}</p>
+    <Statechange name="mainview" list={['anon','std','test']} setst={setme} defpos={"bl"}/>
+    <Show when={getme() === 'test'}><TestGround/></Show>
+    <Show when={getme() === 'anon'}><Login/></Show>
+    <Show when={getme() === 'std'}><Std/></Show>
   </>)
 }
 
