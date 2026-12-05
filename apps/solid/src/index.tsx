@@ -1,6 +1,6 @@
 /* @refresh reload */
-import 'solid-devtools'
-import { render } from 'solid-js/web'
+// import 'solid-devtools'
+import { render } from '@solidjs/web'
 import App from './App.tsx'
 
 const root = document.getElementById('root')

@@ -4,3 +4,9 @@ packages:
 
 allowBuilds:
   esbuild: false
+
+permissions:
+  '@solidjs/web':
+    skills: false
+  solid-js:
+    skills: false

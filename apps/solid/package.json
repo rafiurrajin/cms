@@ -9,14 +9,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "solid-js": "^1.9.18"
+    "@solidjs/web": "2.0.0-rc.23",
+    "solid-js": "^2.0.0-rc.23"
   },
   "devDependencies": {
     "@cms/api": "workspace:*",
+    "@solidjs/vite-plugin": "3.0.0-next.35",
     "@types/node": "^24.19.2",
-    "solid-devtools": "^0.34.5",
     "typescript": "~7.0.2",
-    "vite": "^8.3.6",
-    "vite-plugin-solid": "^2.11.15"
+    "vite": "^8.3.6"
   }
 }

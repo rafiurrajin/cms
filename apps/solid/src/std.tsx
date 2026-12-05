@@ -15,21 +15,24 @@ const View_prof = () => {
     const [getst, setst] = 
     createSignal<{data: {id: number, name: string, prof: object} | false, err: boolean, ready:boolean}>
     ({data:false, err:false, ready:false})
-    createEffect(() => {
-        const r = async() => {
-            try{
-                const r = await fetch('/api/std/prof');
-                const d = await r.json();
-                const s = {data: {...d[0], prof: JSON.parse(d[0].prof)}, err: false, ready: true};
-                setst(s);
-                console.log(s);
-            } catch(err) {
-                console.error("Idk something went worng...");
-                console.error(err);
+    createEffect(
+        () => "Hi",
+        () => {
+            const r = async() => {
+                try{
+                    const r = await fetch('/api/std/prof');
+                    const d = await r.json();
+                    const s = {data: {...d[0], prof: JSON.parse(d[0].prof)}, err: false, ready: true};
+                    setst(s);
+                    console.log(s);
+                } catch(err) {
+                    console.error("Idk something went worng...");
+                    console.error(err);
+                }
             }
+            r();
         }
-        r();
-    })
+    )
     return(<>
         <Show when={getst().ready === false}><Loadsrc/></Show>
         <Show when={getst().err === true}><Errsrc msg='Hey'/></Show>

@@ -1,13 +1,13 @@
-import devtools from 'solid-devtools/vite'
+// import devtools from 'solid-devtools/vite'
 import { defineConfig } from 'vite'
-import solid from 'vite-plugin-solid'
+import solid from '@solidjs/vite-plugin'
 
 export default defineConfig({
   plugins: [
-    devtools({
-      autoname: true,
-      locator: true
-    }),
+    // devtools({
+    //   autoname: true,
+    //   locator: true
+    // }),
     solid()
   ],
   server: {

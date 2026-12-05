@@ -1,7 +1,7 @@
 const LoginForm = () => {
 
     return(<>
-        <form onsubmit={(e) => e.preventDefault()}>
+        <form onSubmit={(e) => {e.preventDefault()}}>
             <h1>Please fill this, Mr Rafi</h1>
         </form>
     </>)
