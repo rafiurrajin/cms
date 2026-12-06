@@ -5,9 +5,9 @@ export const std = Router();
 const getProf = db.prepare(
     "select pubid(id) as id, name, prof from std where id = privid(:id)"
 )
-std.get('/prof',(req,res) => {
-    const r = getProf.all((req as any).jwt);
-    res.status(201).json(r);
+std.get('/prof/:id',(req,res) => {
+    const r = getProf.all({id: req.params.id});
+    res.status(200).json(r);
 })
 
 const getEnroll = db.prepare(
@@ -16,9 +16,9 @@ const getEnroll = db.prepare(
     on (e.batch_fk = b.id)
     where e.std_fk = privid(:id)`
 )
-std.get('/enroll',(req,res) => {
-    const r = getEnroll.all((req as any).jwt);
-    res.status(201).json(r);
+std.get('/enroll/:id',(req,res) => {
+    const r = getEnroll.all({id: req.params.id});
+    res.status(200).json(r);
 })
 
 const getExm = db.prepare(
@@ -27,9 +27,9 @@ const getExm = db.prepare(
     on (e2.exm_fk = e.id)
     where e2.enroll_fk = privid(:id)`
 )
-std.get('/exm',(req,res) => {
-    const r = getExm.all((req as any).jwt);
-    res.status(201).json(r);
+std.get('/exm/:id',(req,res) => {
+    const r = getExm.all({id: req.params.id});
+    res.status(200).json(r);
 })
 
 const getAtt = db.prepare(
@@ -38,9 +38,9 @@ const getAtt = db.prepare(
     on (e2.att_fk = e.id)
     where e2.enroll_fk = privid(:id)`
 )
-std.get('/att',(req,res) => {
-    const r = getAtt.all((req as any).jwt);
-    res.status(201).json(r);
+std.get('/att/:id',(req,res) => {
+    const r = getAtt.all({id: req.params.id});
+    res.status(200).json(r);
 })
 
 const getPay = db.prepare(
@@ -49,7 +49,7 @@ const getPay = db.prepare(
     on (e2.pay_fk = e.id)
     where e2.enroll_fk = privid(:id)`
 )
-std.get('/pay',(req,res) => {
-    const r = getPay.all((req as any).jwt);
-    res.status(201).json(r);
+std.get('/pay/:id',(req,res) => {
+    const r = getPay.all({id: req.params.id});
+    res.status(200).json(r);
 })
