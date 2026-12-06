@@ -22,7 +22,7 @@ std.get('/enroll',(req,res) => {
 })
 
 const getExm = db.prepare(
-    `select e.name, e.total, e.name, e.date, e2.status, e2.obtain
+    `select e.name, e.total, e.date, e2.status, e2.obtain
     from exm2 as e2 join exm as e
     on (e2.exm_fk = e.id)
     where e2.enroll_fk = privid(:id)`
