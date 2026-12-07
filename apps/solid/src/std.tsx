@@ -6,17 +6,16 @@ import type { SourceAccessor } from 'solid-js'
 
 type view = 'prof'|'exm'|'pay'|'att'
 type ser_res = {
-    prof :{id: number, name: string, prof: object}
+    prof :{id: number, name: string, phone: string}
     exm  :{name: string, total: number, date: string, status: 'present'|'absent', obtain: number}[]
     att :{date: string, status: 'present'|'absent'}[]
     pay :{name:string, amount:number, start_date:string, end_date:string, status:'paid'|'unpaid'}[]
 }
 
 const std_fetch = async (view: view) => {
-    const r = await fetch(`/api/std/${view}`);
+    const r = await fetch(`/api/std/${view}/d2e4be`);
     const d = await r.json();
-    if(view === 'prof') return {...d[0], prof: JSON.parse(d[0].prof),} as ser_res['prof']
-    return d as ser_res[view]
+    return d as ser_res[view];
 }
 
 const Std = () => {
@@ -41,9 +40,11 @@ const View_prof = (props:{pr: SourceAccessor<ser_res['prof']>}) => {
     return(<>
         <h1>ID : {pr().id}</h1>
         <h2>Name : {pr().name}</h2>
-        <For each={Object.keys(pr().prof)}>{
+        <h3>Phone: {pr().phone}</h3>
+        <p>{JSON.stringify(pr())}</p>
+        {/* <For each={Object.keys(pr().prof)}>{
             (u) => <h3>{u} : {(pr().prof as any)[u]}</h3>    
-        }</For>
+        }</For> */}
     </>)
 }
 

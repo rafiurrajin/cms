@@ -4,10 +4,10 @@
         ["pass2","buet"]
     ],
     "std":[
-        ["pass1","mahfuz","{\"status\":\"Nice\"}"],
-        ["pass2","rajin","{\"status\":\"Nice\"}"],
-        ["pass3","sajid","{\"status\":\"Nice\"}"],
-        ["pass4","rafi","{\"status\":\"Nice\"}"]
+        ["421","pass1","mahfuz"],
+        ["751","pass2","rajin"],
+        ["224","pass3","sajid"],
+        ["625","pass4","rafi"]
     ],
     "batch":[
         ["c1",1],
@@ -16,10 +16,10 @@
         ["c4",2]
     ],
     "enroll":[
-        [1,1],
-        [1,2],
-        [4,3],
-        [4,4]
+        [1,1,"{\"status\":\"nice\"}"],
+        [1,2,"{\"status\":\"bad\"}"],
+        [4,3,"{\"kind\":\"yes\"}"],
+        [4,4,"{\"king\":\"no\"}"]
     ],
     "exm":[
         ["phy1","22/02/27",100,1],

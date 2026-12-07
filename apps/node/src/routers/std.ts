@@ -3,10 +3,10 @@ import db from "../dbcomm/db";
 export const std = Router();
 
 const getProf = db.prepare(
-    "select pubid(id) as id, name, prof from std where id = privid(:id)"
+    "select pubid(id) as id, name, phone from std where id = privid(:id)"
 )
 std.get('/prof/:id',(req,res) => {
-    const r = getProf.all({id: req.params.id});
+    const r = getProf.get({id: req.params.id});
     res.status(200).json(r);
 })
 

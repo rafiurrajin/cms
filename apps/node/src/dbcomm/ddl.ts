@@ -7,9 +7,9 @@ CREATE TABLE IF NOT EXISTS inst(
 
 CREATE TABLE IF NOT EXISTS std(
     id integer PRIMARY KEY ,
+    phone text NOT NULL,
     pass text NOT NULL,
-    name text NOT NULL,
-    prof text NOT NULL
+    name text NOT NULL
 ) STRICT;
 
 CREATE TABLE IF NOT EXISTS batch(
@@ -23,6 +23,7 @@ CREATE INDEX IF NOT EXISTS idx_batch_inst_fk ON batch(inst_fk);
 
 CREATE TABLE IF NOT EXISTS enroll(
     id integer PRIMARY KEY ,
+    prof text NOT NULL,
     batch_fk integer NOT NULL references batch(id)
         ON DELETE CASCADE,
     std_fk integer NOT NULL references std(id)

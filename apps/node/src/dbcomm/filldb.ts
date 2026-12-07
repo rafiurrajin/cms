@@ -14,9 +14,9 @@ try{
     db.exec(ddl);
 
     const inst = db.prepare('insert into inst(pass,name) values(?,?)')
-    const std = db.prepare('insert into std(pass,name,prof) values(?,?,?)')
+    const std = db.prepare('insert into std(phone,pass,name) values(?,?,?)')
     const batch = db.prepare('insert into batch(name,inst_fk) values(?,?)')
-    const enroll = db.prepare('insert into enroll(batch_fk,std_fk) values(?,?)')
+    const enroll = db.prepare('insert into enroll(batch_fk,std_fk,prof) values(?,?,?)')
     const exm = db.prepare('insert into exm(name,date,total,batch_fk) values(?,?,?,?)')
     const exm2 = db.prepare('insert into exm2(status,obtain,exm_fk,enroll_fk) values(?,?,?,?)')
     const att = db.prepare('insert into att(date,batch_fk) values(?,?)')
