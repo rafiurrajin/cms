@@ -4,7 +4,7 @@ import Loadsrc from './common/loadscr';
 import type { Accessor, Setter, SourceAccessor } from 'solid-js'
 
 type view = 'exm'|'pay'|'att'
-type fixprof = {id: number, name: string, phone: string}
+// type fixprof = {id: number, name: string, phone: string}
 type v3 = {
     exm  :{name: string, total: number, date: string, status: 'present'|'absent', obtain: number}[]
     att :{date: string, status: 'present'|'absent'}[]
@@ -43,8 +43,13 @@ const Std = () => {
     const [ib, setib] = createSignal<{instid: number|null, batchid: number|null}>({instid:null,batchid:null});
     const [view, setview] = createSignal<view | null>(null)
 
-    // const RawFetch = createMemo(() => sim_fetch<ibpair[]>('/api/std/enrolls/d2e4be'))
-    const RawFetch = createMemo(() => fake())
+    // The 1st is real, and 2nd is fake FOR TESTING ONLY with fixed data
+    const RawFetch = createMemo(() => sim_fetch<ibpair[]>('/api/std/enrolls/d2e4be'))
+    // const RawFetch = createMemo(() => fake())
+    const viewData = createMemo( async () => {
+        if(view() === null) return null;
+        return sim_fetch(`/api/std/${view()}/d2e4be`)
+    })
 
     const List = () => {
         const m = new Map<number,List>()
@@ -56,64 +61,62 @@ const Std = () => {
         }
         return [...m.values()]
     }
-    // const data = createMemo(() => view_fetch(view()))
 
-    // createEffect(
-    //     () => instList(),
-    //     (z) => {
-    //         if(z.size === 1) {
-    //             if(z.) 
-    //                 setib({inst: z[0].id,batch: z[0].batchList[0].id});
-    //             else setib({inst: z[0].id, batch: null});
-    //         }
-    //     }
-    // )
-
-    // createEffect(
-    //     () => List(), 
-    //     (x) => {
-    //         console.group("Rport of ib");
-    //         console.table(x);
-    //         console.groupEnd();
-    //     }
-    // )
+    // Initial default if there is only one
+    createEffect(
+        () => List(),
+        (z) => {
+            if(z.length === 1) {
+                if(z[0].batchs.length === 1) 
+                    setib({instid: z[0].instid ,batchid: z[0].batchs[0].batchid});
+                else 
+                    setib({instid: z[0].instid ,batchid: null});
+            }
+        }
+    )
     
+    // The code downwards is messed up fix it sometime...
     return(<>
         <Show when={List().length === 0}>
             <h2>You are not enrolled anywhere</h2>
         </Show>
-        <Show when={List().length > 0}>
-            {/* Select Institute */}
-            <Show when={ib().instid === null}>
-                <For each={List()}>{(x) => <button onClick={() => {
-                    if(x.batchs.length === 1)
-                        setib({instid: x.instid, batchid: x.batchs[0].batchid})
-                    else
-                        setib({instid: x.instid, batchid: null})
-                }}>{x.instname}</button>}</For>
-            </Show>
-            {/* Select Batch */}
-            <Show when={ib().instid !== null && ib().batchid === null}>
-                <For each={List().find(x => x.instid === ib().instid)?.batchs}>
-                {(x) => <button onClick={() => {
-                    setib(old => ({...old, batchid: x.batchid}))
-                }}>{x.batchname}</button>}</For>
-            </Show>
-            {/* Select View */}
-            <Show when={ib().instid !== null && ib().batchid !== null}>
-                <For each={['exm' , 'att' , 'pay'] as view[]}>
-                {(x) => <button onClick={() => {
-                    setview(x);
-                }}>{x}</button>}</For>
-            </Show>
+        {/* Select Institute */}
+        <Show when={List().length > 0 && ib().instid === null}>
+            <h4>Select Institute</h4>
+            <For each={List()}>{(x) => <button onClick={() => {
+                if(x.batchs.length === 1)
+                    setib({instid: x.instid, batchid: x.batchs[0].batchid})
+                else
+                    setib({instid: x.instid, batchid: null})
+            }}>{x.instname}</button>}</For>
         </Show>
-        {/* <Errored fallback={(err, _res) => <Errsrc msg={String(err)}/>}>
-            <Loading on={view()} fallback={<Loadsrc/>}>
-                <Show when={view() === 'exm'}><View_exm pr={data as any} /></Show>
-                <Show when={view() === 'att'}><View_att pr={data as any} /></Show>
-                <Show when={view() === 'pay'}><View_pay pr={data as any} /></Show>
+        {/* Select Batch */}
+        <Show when={ib().instid !== null && ib().batchid === null}>
+            <h4>Select Batch</h4>
+            <p>Institute: {List().find(x => x.instid === ib().instid)?.instname}</p>
+            <For each={List().find(x => x.instid === ib().instid)?.batchs}>
+            {(x) => <button onClick={() => {
+                setib(old => ({...old, batchid: x.batchid}))
+            }}>{x.batchname}</button>}</For>
+        </Show>
+        {/* Select View */}
+        <Show when={ib().instid !== null && ib().batchid !== null}>
+            <h4>Select View</h4>
+            <p>Institute: {List().find(x => x.instid === ib().instid)?.instname}</p>
+            <p>Batch: {List().find(x => x.instid === ib().instid)?.batchs.find(x => x.batchid === ib().batchid)?.batchname}</p>
+            <For each={['exm' , 'att' , 'pay'] as view[]}>
+            {(x) => <button onClick={() => {
+                setview(x);
+            }}>{x}</button>}</For>
+        </Show>
+        {/* Show View */}
+        <Errored fallback={(err, _res) => <Errsrc msg={String(err)}/>}>
+            <Loading fallback={<Loadsrc/>}>
+                <Show when={view() === 'exm'}><View_exm pr={viewData} /></Show>
+                <Show when={view() === 'att'}><View_att pr={viewData} /></Show>
+                <Show when={view() === 'pay'}><View_pay pr={viewData} /></Show>
             </Loading>
-        </Errored> */}
+        </Errored>
     </>)
 }
 

@@ -11,12 +11,16 @@ std.get('/prof/:id',(req,res) => {
 })
 
 const getEnroll = db.prepare(
-    `select b.id, b.name
-    from enroll as e join batch as b
-    on (e.batch_fk = b.id)
+    `select pubid(i.id) as instid, i.name as instname, 
+    pubid(b.id) as batchid, b.name as batchname
+    from enroll as e 
+    join batch as b
+    on(e.batch_fk = b.id)
+    join inst as i
+    on (i.id = b.inst_fk)
     where e.std_fk = privid(:id)`
 )
-std.get('/enroll/:id',(req,res) => {
+std.get('/enrolls/:id',(req,res) => {
     const r = getEnroll.all({id: req.params.id});
     res.status(200).json(r);
 })
