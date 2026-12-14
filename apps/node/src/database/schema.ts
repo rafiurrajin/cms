@@ -104,6 +104,5 @@ CREATE TABLE IF NOT EXISTS pay2(
 ) STRICT;
 
 CREATE INDEX IF NOT EXISTS idx_pay2_enroll_fk on pay2(enroll_fk);
-`
+`;
 export default ddl;
-

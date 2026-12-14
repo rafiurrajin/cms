@@ -1,7 +1,7 @@
-import { Router } from "express";
-import db from "../dbcomm/db";
-import jwt from "jsonwebtoken";
-import env from "../utils/getenv";
+import { Router } from 'express';
+import db from '../database/db';
+import jwt from 'jsonwebtoken';
+import env from '../helpers/getenv';
 export const test = Router();
 
 // This is for testing purposes only, no place in production
@@ -11,16 +11,18 @@ export const test = Router();
 /
 */
 
-test.get('/inst',(_req,res) => {
-    const r = db.prepare("select pubid(id) as id, name, pass from inst").all();
+test.get('/inst', (_req, res) => {
+    const r = db.prepare('select pubid(id) as id, name, pass from inst').all();
     res.status(201).json(r);
-})
+});
 
-test.get('/std',(_req,res) => {
-    const r = db.prepare("select pubid(id) as id, name, pass from std").all();
+test.get('/std', (_req, res) => {
+    const r = db.prepare('select pubid(id) as id, name, pass from std').all();
     res.status(201).json(r);
-})
+});
 
-test.get('/stdkey',(_req, res)=> {
-    res.status(200).json((jwt.sign({a:22,b:25}, env.jwtkey, {expiresIn: "1h"})));
-})
+test.get('/stdkey', (_req, res) => {
+    res.status(200).json(
+        jwt.sign({ a: 22, b: 25 }, env.jwtkey, { expiresIn: '1h' })
+    );
+});

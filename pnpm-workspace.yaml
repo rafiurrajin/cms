@@ -1,12 +1,12 @@
 packages:
-  - "apps/*"
-  - "libs/*"
+    - 'apps/*'
+    - 'libs/*'
 
 allowBuilds:
-  esbuild: false
+    esbuild: false
 
 permissions:
-  '@solidjs/web':
-    skills: false
-  solid-js:
-    skills: false
+    '@solidjs/web':
+        skills: false
+    solid-js:
+        skills: false

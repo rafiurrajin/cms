@@ -1,9 +1,9 @@
 {
-    "compilerOptions" : {
+    "compilerOptions": {
         "module": "esnext",
-        "alwaysStrict" : true,
-        "allowUnusedLabels" : false,
-        "allowUnreachableCode" : false,
+        "alwaysStrict": true,
+        "allowUnusedLabels": false,
+        "allowUnreachableCode": false,
         "noUnusedLocals": true,
         "noUnusedParameters": true
     }

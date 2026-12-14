@@ -1,5 +1,7 @@
 ## Starting up
+
 Copy paste this script
+
 ```
 mkdir apps/node/db &&
 pnpm install &&
