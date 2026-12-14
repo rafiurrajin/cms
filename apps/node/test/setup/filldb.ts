@@ -1,15 +1,12 @@
-import Database from 'better-sqlite3';
-
 /* by any chance first time so lets run ddl */
 import ddl from '../../src/database/schema.ts';
-const db = new Database(dbname);
+import db from '../../src/database/db.ts';
+
 /* Refill with demo data 
 dont use if db is already filed with good data !! */
 
 import data from './filldata.json' with { type: 'json' };
-import dbname from '../../src/database/dbname.ts';
-// console.table(data);
-console.log(dbname);
+console.log(process.env.DB_NAME);
 try {
     //DDL
     db.exec(ddl);
@@ -72,5 +69,4 @@ try {
     }
 }
 
-db.close();
 console.log('Adios from fillerdb');

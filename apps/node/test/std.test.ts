@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import request from 'supertest';
-import app from '../src/routers/app.ts';
+import app from '../src/app.ts';
 
 describe('/std', () => {
     it('404', async () => {
@@ -11,7 +11,6 @@ describe('/std', () => {
         const r = await request(app).get('/api/std/prof/d2e4be');
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual({
-            id: 'd2e4be',
             name: 'mahfuz',
             phone: '421',
         });

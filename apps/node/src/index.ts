@@ -1,5 +1,5 @@
 import db from './database/db';
-import app from './routers/app';
+import app from './app';
 
 const server = app.listen(3000, () =>
     console.log('running on http://localhost:3000')

@@ -1,9 +1,10 @@
 import Database from 'better-sqlite3';
-import env from '../helpers/getenv';
-import ddl from './schema';
-import dbname from './dbname';
+import ddl from './schema.ts';
+import { loadEnvFile } from 'process';
+loadEnvFile();
 
-const db = new Database(dbname);
+const db = new Database(process.env.DB_NAME);
+console.warn(process.env.DB_NAME);
 try {
     db.exec(ddl);
 } catch (err) {
@@ -13,17 +14,5 @@ try {
 }
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
-
-db.function('pubid', (privid: number) =>
-    (((privid * env.multkey) % (1 << 24)) ^ env.xorkey)
-        .toString(16)
-        .padStart(6, '0')
-);
-
-db.function(
-    'privid',
-    (pubid: string) =>
-        ((parseInt(pubid, 16) ^ env.xorkey) * env.multinvkey) % (1 << 24)
-);
 
 export default db;
