@@ -36,7 +36,7 @@ std.get('/pay/:id', (req, res) => {
 // SQL statements
 
 const getProf = db.prepare<{ id: number }, { name: string; phone: string }>(
-    'select name, phone from std where id = :id'
+    'select name, phone from s where id = :id'
 );
 
 const getEnroll = db.prepare<
@@ -44,13 +44,11 @@ const getEnroll = db.prepare<
     { instid: number; instname: string; batchid: number; batchname: string }
 >(
     `select i.id as instid, i.name as instname, 
-    b.id as batchid, b.name as batchname
-    from enroll as e 
-    join batch as b
-    on(e.batch_fk = b.id)
-    join inst as i
-    on (i.id = b.inst_fk)
-    where e.std_fk = :id`
+    c.id as batchid, c.name as batchname
+    from en join c
+    on(en.c_fk = c.id)
+    join i on (i.id = c.i_fk)
+    where en.s_fk = :id`
 );
 
 const getExm = db.prepare<
@@ -63,20 +61,20 @@ const getExm = db.prepare<
         obtain: number;
     }
 >(
-    `select e.name, e.total, e.date, e2.status, e2.obtain
-    from exm2 as e2 join exm as e
-    on (e2.exm_fk = e.id)
-    where e2.enroll_fk = :id`
+    `select x.name, x.total, x.date, x2.status, x2.obtain
+    from x2 join x
+    on (x2.x_fk = x.id)
+    where x2.en_fk = :id`
 );
 
 const getAtt = db.prepare<
     { id: number },
     { date: string; status: 'absent' | 'present' }
 >(
-    `select e.date, e2.status
-    from att2 as e2 join att as e
-    on (e2.att_fk = e.id)
-    where e2.enroll_fk = :id`
+    `select a.date, a2.status
+    from a2 join a
+    on (a2.a_fk = a.id)
+    where a2.en_fk = :id`
 );
 
 const getPay = db.prepare<
@@ -89,8 +87,8 @@ const getPay = db.prepare<
         status: 'paid' | 'unpaid';
     }
 >(
-    `select e.name, e.amount, e.start_date, e.end_date, e2.status
-    from pay2 as e2 join pay as e
-    on (e2.pay_fk = e.id)
-    where e2.enroll_fk = :id`
+    `select p.name, p.amount, p.start_date, p.end_date, p2.status
+    from p2 join p
+    on (p2.p_fk = p.id)
+    where p2.en_fk = :id`
 );

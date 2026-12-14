@@ -1,110 +1,110 @@
 // The Schema Glossary can be found in the main README.md at root
 
 const ddl = `
-CREATE TABLE IF NOT EXISTS inst(
+CREATE TABLE IF NOT EXISTS i(
     id integer PRIMARY KEY ,
-    pass text NOT NULL,
+    phash text NOT NULL,
     name text NOT NULL
 ) STRICT;
 
-CREATE TABLE IF NOT EXISTS std(
+CREATE TABLE IF NOT EXISTS s(
     id integer PRIMARY KEY ,
     phone text NOT NULL,
-    pass text NOT NULL,
+    phash text NOT NULL,
     name text NOT NULL
 ) STRICT;
 
-CREATE TABLE IF NOT EXISTS batch(
+CREATE TABLE IF NOT EXISTS c(
     id integer PRIMARY KEY ,
     name text NOT NULL,
-    inst_fk integer NOT NULL references inst(id) 
+    i_fk integer NOT NULL references i(id) 
         ON DELETE CASCADE
 ) STRICT; 
 
-CREATE INDEX IF NOT EXISTS idx_batch_inst_fk ON batch(inst_fk);
+CREATE INDEX IF NOT EXISTS idx_c_i_fk ON c(i_fk);
 
-CREATE TABLE IF NOT EXISTS enroll(
+CREATE TABLE IF NOT EXISTS en(
     id integer PRIMARY KEY ,
     prof text NOT NULL,
-    batch_fk integer NOT NULL references batch(id)
+    c_fk integer NOT NULL references c(id)
         ON DELETE CASCADE,
-    std_fk integer NOT NULL references std(id)
+    s_fk integer NOT NULL references s(id)
         ON DELETE CASCADE,
-    UNIQUE(batch_fk, std_fk)
+    UNIQUE(c_fk, s_fk)
 ) STRICT;
 
-CREATE INDEX IF NOT EXISTS idx_enroll_std_fk ON enroll(std_fk);
+CREATE INDEX IF NOT EXISTS idx_en_s_fk ON en(s_fk);
 
-CREATE TABLE IF NOT EXISTS exm(
+CREATE TABLE IF NOT EXISTS x(
     id integer PRIMARY KEY ,
     name text NOT NULL,
     date text NOT NULL,
     total integer NOT NULL,
-    batch_fk integer NOT NULL references batch(id)
+    c_fk integer NOT NULL references c(id)
         ON DELETE CASCADE
 ) STRICT;
 
-CREATE INDEX IF NOT EXISTS idx_exm_batch_fk on exm(batch_fk);
+CREATE INDEX IF NOT EXISTS idx_x_c_fk on x(c_fk);
 
-CREATE TABLE IF NOT EXISTS exm2(
+CREATE TABLE IF NOT EXISTS x2(
     id integer PRIMARY KEY ,
     status text NOT NULL,
     obtain integer NOT NULL,
-    exm_fk integer NOT NULL references exm(id)
+    x_fk integer NOT NULL references x(id)
         ON DELETE CASCADE,
-    enroll_fk integer NOT NULL references enroll(id)
+    en_fk integer NOT NULL references en(id)
         ON DELETE CASCADE,
-    UNIQUE(exm_fk, enroll_fk),
+    UNIQUE(x_fk, en_fk),
     CHECK (status IN ('present' , 'absent'))
 ) STRICT;
 
-CREATE INDEX IF NOT EXISTS idx_exm2_enroll_fk on exm2(enroll_fk);
+CREATE INDEX IF NOT EXISTS idx_x2_en_fk on x2(en_fk);
 
-CREATE TABLE IF NOT EXISTS att(
+CREATE TABLE IF NOT EXISTS a(
     id integer PRIMARY KEY ,
     date text NOT NULL,
-    batch_fk integer NOT NULL references batch(id)
+    c_fk integer NOT NULL references c(id)
         ON DELETE CASCADE
 ) STRICT;
 
-CREATE INDEX IF NOT EXISTS idx_att_batch_fk on att(batch_fk);
+CREATE INDEX IF NOT EXISTS idx_a_c_fk on a(c_fk);
 
-CREATE TABLE IF NOT EXISTS att2(
+CREATE TABLE IF NOT EXISTS a2(
     id integer PRIMARY KEY ,
     status text NOT NULL,
-    att_fk integer NOT NULL references att(id)
+    a_fk integer NOT NULL references a(id)
         ON DELETE CASCADE,
-    enroll_fk integer NOT NULL references enroll(id)
+    en_fk integer NOT NULL references en(id)
         ON DELETE CASCADE,
-    UNIQUE(att_fk, enroll_fk),
+    UNIQUE(a_fk, en_fk),
     CHECK (status IN ('present','absent'))
 ) STRICT;
 
-CREATE INDEX IF NOT EXISTS idx_att2_enroll_fk on att2(enroll_fk);
+CREATE INDEX IF NOT EXISTS idx_a2_en_fk on a2(en_fk);
 
-CREATE TABLE IF NOT EXISTS pay(
+CREATE TABLE IF NOT EXISTS p(
     id integer PRIMARY KEY ,
     name text NOT NULL,
     start_date text NOT NULL,
     end_date text NOT NULL,
     amount integer NOT NULL,
-    batch_fk integer NOT NULL references batch(id)
+    c_fk integer NOT NULL references c(id)
         ON DELETE CASCADE
 ) STRICT;
 
-CREATE INDEX IF NOT EXISTS idx_pay_batch_fk on pay(batch_fk);
+CREATE INDEX IF NOT EXISTS idx_p_c_fk on p(c_fk);
 
-CREATE TABLE IF NOT EXISTS pay2(
+CREATE TABLE IF NOT EXISTS p2(
     id integer PRIMARY KEY ,
     status text NOT NULL,
-    pay_fk integer NOT NULL references pay(id)
+    p_fk integer NOT NULL references p(id)
         ON DELETE CASCADE,
-    enroll_fk integer NOT NULL references enroll(id)
+    en_fk integer NOT NULL references en(id)
         ON DELETE CASCADE,
-    UNIQUE(pay_fk, enroll_fk),
+    UNIQUE(p_fk, en_fk),
     CHECK (status IN ('paid' , 'unpaid'))
 ) STRICT;
 
-CREATE INDEX IF NOT EXISTS idx_pay2_enroll_fk on pay2(enroll_fk);
+CREATE INDEX IF NOT EXISTS idx_p2_en_fk on p2(en_fk);
 `;
 export default ddl;
