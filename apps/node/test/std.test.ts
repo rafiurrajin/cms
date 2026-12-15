@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.ts';
+import { pubid } from '../src/helpers/id_convert.ts';
 
 describe('/std', () => {
     it('404', async () => {
@@ -20,16 +21,11 @@ describe('/std', () => {
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual([
             {
-                instid: 'd2e4be',
-                instname: 'eusc',
-                batchid: 'd2e4be',
-                batchname: 'c1',
-            },
-            {
-                batchid: 'cced6f',
-                batchname: 'c2',
-                instid: 'd2e4be',
-                instname: 'eusc',
+                i_name: 'eusc',
+                c_list: [
+                    { c_id: pubid(1), c_name: 'c1' },
+                    { c_id: pubid(2), c_name: 'c2' },
+                ],
             },
         ]);
     });
