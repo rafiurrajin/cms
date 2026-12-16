@@ -1,12 +1,17 @@
 const LoginForm = () => {
+    return (
+        <>
+            <form
+                onSubmit={(e) => {
+                    e.preventDefault();
+                }}
+            >
+                <h1>Please fill this, Mr Rafi</h1>
+            </form>
+        </>
+    );
+};
 
-    return(<>
-        <form onSubmit={(e) => {e.preventDefault()}}>
-            <h1>Please fill this, Mr Rafi</h1>
-        </form>
-    </>)
-}
+const Login = LoginForm;
 
-const Login = LoginForm
-
-export default Login
+export default Login;

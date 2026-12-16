@@ -1,22 +1,22 @@
 {
-  "name": "solid",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@solidjs/web": "2.0.0-rc.23",
-    "solid-js": "^2.0.0-rc.23"
-  },
-  "devDependencies": {
-    "@cms/api": "workspace:*",
-    "@solidjs/vite-plugin": "3.0.0-next.35",
-    "@types/node": "^24.19.2",
-    "typescript": "~7.0.2",
-    "vite": "^8.3.6"
-  }
+    "name": "solid",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@solidjs/web": "2.0.0-rc.23",
+        "solid-js": "^2.0.0-rc.23"
+    },
+    "devDependencies": {
+        "@cms/api": "workspace:*",
+        "@solidjs/vite-plugin": "3.0.0-next.35",
+        "@types/node": "^24.19.2",
+        "typescript": "~7.0.2",
+        "vite": "^8.3.6"
+    }
 }

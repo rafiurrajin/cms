@@ -1,12 +1,12 @@
 {
-  "name": "@cms/api",
-  "version": "1.0.0",
-  "type": "module",
-  "private": true,
-  "exports": {
-    ".": "./src/index.d.ts"
-  },
-  "devDependencies": {
-    "typescript": "^7.0.2"
-  }
+    "name": "@cms/api",
+    "version": "1.0.0",
+    "type": "module",
+    "private": true,
+    "exports": {
+        ".": "./src/index.d.ts"
+    },
+    "devDependencies": {
+        "typescript": "^7.0.2"
+    }
 }

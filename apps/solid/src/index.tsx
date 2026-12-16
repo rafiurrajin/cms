@@ -1,8 +1,8 @@
 /* @refresh reload */
 // import 'solid-devtools'
-import { render } from '@solidjs/web'
-import App from './App.tsx'
+import { render } from '@solidjs/web';
+import App from './App.tsx';
 
-const root = document.getElementById('root')
+const root = document.getElementById('root');
 
-render(() => <App />, root!)
+render(() => <App />, root!);
