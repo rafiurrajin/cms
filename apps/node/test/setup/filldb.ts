@@ -8,7 +8,6 @@ import db from '../../src/database/db.ts';
 dont use if db is already filed with good data !! */
 
 import data from './filldata.json' with { type: 'json' };
-console.log(process.env.DB_NAME);
 try {
     //DDL
     db.exec(ddl);
@@ -65,3 +64,4 @@ try {
 }
 
 console.log('Adios from fillerdb');
+console.log();

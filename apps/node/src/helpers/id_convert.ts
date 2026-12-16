@@ -1,10 +1,4 @@
-if (process.env.xorkey === undefined) throw new Error('No xorkey');
-if (process.env.multkey === undefined) throw new Error('No multkey');
-if (process.env.multinvkey === undefined) throw new Error('No multinvkey');
-
-const xorkey = Number(process.env.xorkey);
-const multkey = Number(process.env.multkey);
-const multinvkey = Number(process.env.multinvkey);
+import { multinvkey, multkey, xorkey } from './getenv';
 
 // Obsfucation
 export const pubid = (privid: number) =>

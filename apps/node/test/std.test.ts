@@ -2,14 +2,19 @@ import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.ts';
 import { pubid } from '../src/helpers/id_convert.ts';
+import { jwtkey } from '../src/helpers/getenv.ts';
+import jwt from 'jsonwebtoken';
 
 describe('/std', () => {
-    it('404', async () => {
-        const r = await request(app).get('/api');
-        expect(r.statusCode).toBe(404);
-    });
+    const token =
+        'bearer ' +
+        jwt.sign({ type: 'student', s_id: pubid(1) }, jwtkey, {
+            expiresIn: '20min',
+        });
     it('GET std-prof', async () => {
-        const r = await request(app).get('/api/std/prof/d2e4be');
+        const r = await request(app)
+            .get('/api/std/prof/' + pubid(1))
+            .set('authorization', token);
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual({
             name: 'mahfuz',
@@ -17,7 +22,9 @@ describe('/std', () => {
         });
     });
     it('GET std-enroll', async () => {
-        const r = await request(app).get('/api/std/enrolls/d2e4be');
+        const r = await request(app)
+            .get('/api/std/enrolls/' + pubid(1))
+            .set('authorization', token);
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual([
             {
@@ -30,7 +37,9 @@ describe('/std', () => {
         ]);
     });
     it('GET std-exm', async () => {
-        const r = await request(app).get('/api/std/exm/d2e4be');
+        const r = await request(app)
+            .get('/api/std/exm/' + pubid(1))
+            .set('authorization', token);
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual([
             {
@@ -43,7 +52,9 @@ describe('/std', () => {
         ]);
     });
     it('GET std-att', async () => {
-        const r = await request(app).get('/api/std/att/d2e4be');
+        const r = await request(app)
+            .get('/api/std/att/' + pubid(1))
+            .set('authorization', token);
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual([
             {
@@ -53,7 +64,9 @@ describe('/std', () => {
         ]);
     });
     it('GET std-pay', async () => {
-        const r = await request(app).get('/api/std/pay/d2e4be');
+        const r = await request(app)
+            .get('/api/std/pay/' + pubid(1))
+            .set('authorization', token);
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual([
             {

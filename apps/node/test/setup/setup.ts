@@ -1,10 +1,6 @@
-import { beforeAll, afterAll } from 'vitest';
 import db from '../../src/database/db.ts';
 
-beforeAll(async () => {
+export default async function () {
     await import('./filldb.ts');
-});
-
-afterAll(() => {
-    db.close();
-});
+    return async () => await db.close();
+}

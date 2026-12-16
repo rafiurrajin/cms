@@ -8,5 +8,7 @@ allowBuilds:
 permissions:
     '@solidjs/web':
         skills: false
+    argon2:
+      build: false
     solid-js:
         skills: false

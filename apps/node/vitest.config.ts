@@ -5,7 +5,7 @@ export default defineConfig({
         name: 'nodeServer',
         environment: 'node',
         include: ['test/**/*.{test,spec}.ts'],
-        setupFiles: ['test/setup/setup.ts'],
+        globalSetup: ['test/setup/setup.ts'],
         env: { DB_NAME: './db/mydb.test.db' },
     },
 });

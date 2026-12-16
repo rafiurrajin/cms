@@ -1,3 +1,11 @@
+# CMS
+
+Coaching Managment Software
+
+## Notes
+
+Currently front-end (Solid) is broken and out of sync with back-end(node). Check only backend for now
+
 ## Starting up
 
 Copy paste this script

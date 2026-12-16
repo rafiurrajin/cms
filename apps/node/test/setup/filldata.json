@@ -4,10 +4,26 @@
         ["pass2", "buet"]
     ],
     "s": [
-        ["421", "pass1", "mahfuz"],
-        ["751", "pass2", "rajin"],
-        ["224", "pass3", "sajid"],
-        ["625", "pass4", "rafi"]
+        [
+            "421",
+            "$argon2id$v=19$m=65536,t=3,p=4$6lnWaoKtcQiNr0xi/eMomg$nj8vkGUxS9MOfDNxYx2y0PdkBeKEgD39N8v3hkuSmmU",
+            "mahfuz"
+        ],
+        [
+            "751",
+            "$argon2id$v=19$m=65536,t=3,p=4$88g+WHJ7zrnRUb6HW2uWjg$WWZ8GINz6jqnBDwz9oJzvzJhl8SZfSr6Fk3CMftBVIE",
+            "rajin"
+        ],
+        [
+            "224",
+            "$argon2id$v=19$m=65536,t=3,p=4$SZgXhd8FK0GjBFLcp0yQFQ$eNIo+68kWdSlc9E0LxdqgfKNvkya4pETdK5LLwuqpJs",
+            "sajid"
+        ],
+        [
+            "625",
+            "$argon2id$v=19$m=65536,t=3,p=4$QFpRu7pMd/4iqF4Yv2BMMw$lgnwGsgR9zokUcr+AFuDSbR3ZR/CMuoyzXfbCFwKrCQ",
+            "rafi"
+        ]
     ],
     "c": [
         ["c1", 1],

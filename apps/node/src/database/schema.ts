@@ -1,5 +1,4 @@
-// The Schema Glossary can be found in the main README.md at root
-
+// The Schema Glossary can be found in apps/node/docs
 const ddl = `
 CREATE TABLE IF NOT EXISTS i(
     id integer PRIMARY KEY ,

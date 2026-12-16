@@ -1,10 +1,8 @@
 import Database from 'better-sqlite3';
 import ddl from './schema.ts';
-import { loadEnvFile } from 'process';
-loadEnvFile();
+import { dbname } from '../helpers/getenv.ts';
 
-const db = new Database(process.env.DB_NAME);
-console.warn(process.env.DB_NAME);
+const db = new Database(dbname);
 try {
     db.exec(ddl);
 } catch (err) {
