@@ -21,21 +21,19 @@ std.get('/prof/:s_id', (req, res) => {
 std.get('/enrolls/:s_id', (req, res) => {
     const r = getEnroll.all({ s_id: privid(req.params.s_id) });
     const ret: {
-        i_id: string;
         i_name: string;
-        c_list: { c_id: string; c_name: string }[];
+        c_list: { en_id: string; c_name: string }[];
     }[] = [];
     for (const x of r) {
-        const i_pub_id = pubid(x.i_id);
         const last = ret[ret.length - 1];
-        if (!last || last.i_id !== i_pub_id)
-            ret.push({ i_id: i_pub_id, i_name: x.i_name, c_list: [] });
+        if (!last || last.i_name !== x.i_name)
+            ret.push({ i_name: x.i_name, c_list: [] });
         ret[ret.length - 1].c_list.push({
-            c_id: pubid(x.c_id),
+            en_id: pubid(x.en_id),
             c_name: x.c_name,
         });
     }
-    res.status(200).json(ret.map(({ i_id, ...rest }) => ({ ...rest })));
+    res.status(200).json(ret);
 });
 
 std.get('/exm/:en_id', (req, res) => {

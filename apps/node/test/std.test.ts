@@ -30,8 +30,8 @@ describe('/std', () => {
             {
                 i_name: 'eusc',
                 c_list: [
-                    { c_id: pubid(1), c_name: 'c1' },
-                    { c_id: pubid(2), c_name: 'c2' },
+                    { en_id: pubid(1), c_name: 'c1' },
+                    { en_id: pubid(5), c_name: 'c2' },
                 ],
             },
         ]);

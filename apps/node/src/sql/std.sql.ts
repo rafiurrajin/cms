@@ -7,9 +7,13 @@ export const getProf = db.prepare<
 
 export const getEnroll = db.prepare<
     { s_id: number },
-    { i_id: number; i_name: string; c_id: number; c_name: string }
+    {
+        en_id: number;
+        i_name: string;
+        c_name: string;
+    }
 >(
-    `select i.id as i_id, i.name as i_name, c.id as c_id, c.name as c_name
+    `select en.id as en_id, i.id as i_id, i.name as i_name, c.id as c_id, c.name as c_name
     from en join c on(en.c_fk = c.id)
     join i on (i.id = c.i_fk)
     where en.s_fk = :s_id
