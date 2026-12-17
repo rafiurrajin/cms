@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import argon2 from 'argon2';
-import { getStudent } from '../sql/jwtissue.sql';
+import { getInstitute, getStudent } from '../sql/jwtissue.sql';
 import { privid, pubid } from '../helpers/id_convert';
 import jwt from 'jsonwebtoken';
 import { jwtkey } from '../helpers/getenv';
@@ -22,6 +22,8 @@ jwtissue.post('/cookie', async (req, res, next) => {
     try {
         if (user.type === 'student')
             r = getStudent.get({ s_id: privid(user.id) });
+        if (user.type === 'institute')
+            r = getInstitute.get({ i_id: privid(user.id) });
         if (!r) throw new Error();
     } catch (err) {
         return next(

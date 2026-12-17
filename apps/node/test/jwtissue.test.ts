@@ -68,4 +68,15 @@ describe('JWT issue at routers/jwtissue.ts', () => {
         expect(r.status).toBe(400);
         expect(r.body).toBe('New/Correct cookie needed');
     });
+    it('Login as institiute in /cookie', async () => {
+        const r = await request(app)
+            .post('/api/jwtissue/cookie')
+            .send({
+                type: 'institute',
+                id: pubid(1),
+                pass: 'pass1',
+            });
+        expect(r.status).toBe(201);
+        expect(r.body).toBe('set');
+    });
 });

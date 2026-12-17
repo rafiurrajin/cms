@@ -1,7 +1,13 @@
 {
     "i": [
-        ["pass1", "eusc"],
-        ["pass2", "buet"]
+        [
+            "$argon2id$v=19$m=65536,t=3,p=4$6lnWaoKtcQiNr0xi/eMomg$nj8vkGUxS9MOfDNxYx2y0PdkBeKEgD39N8v3hkuSmmU",
+            "eusc"
+        ],
+        [
+            "$argon2id$v=19$m=65536,t=3,p=4$88g+WHJ7zrnRUb6HW2uWjg$WWZ8GINz6jqnBDwz9oJzvzJhl8SZfSr6Fk3CMftBVIE",
+            "buet"
+        ]
     ],
     "s": [
         [
