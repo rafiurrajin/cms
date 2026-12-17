@@ -8,7 +8,6 @@
         "solid": "pnpm --filter solid run dev",
         "node": "pnpm --filter node run dev",
         "both": "pnpm -r run dev",
-        "filldb": "pnpm --filter node run filldb",
         "rmdb": "rm apps/node/db/*"
     },
     "keywords": [],

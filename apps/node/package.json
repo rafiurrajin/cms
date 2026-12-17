@@ -4,7 +4,6 @@
     "private": true,
     "scripts": {
         "dev": "pnpm exec tsx watch src/index.ts",
-        "filldb": "node test/setup/filldb.ts",
         "test": "pnpm exec vitest",
         "test-once": "pnpm exec vitest --run",
         "build": "tsc -p tsconfig.build.json"
