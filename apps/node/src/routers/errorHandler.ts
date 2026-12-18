@@ -3,6 +3,8 @@ import type { Request, Response, NextFunction } from 'express';
 import { AppError } from '../errors/error.ts';
 export const errorHandler = Router();
 
+errorHandler.use((_req, res, next) => next(res.locals as any));
+
 errorHandler.use(
     (err: unknown, _req: Request, res: Response, next: NextFunction) => {
         if (res.headersSent) return next(err);
