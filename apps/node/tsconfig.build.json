@@ -3,7 +3,12 @@
     "compilerOptions": {
         "noEmit": false,
         "rootDir": "src",
-        "outDir": "dist"
+        "outDir": "dist",
+        "target": "esnext",
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "rewriteRelativeImportExtensions": true
     },
-    "include": ["src"]
+    "include": ["src"],
+    "exclude": ["src/**/*.test.ts"]
 }

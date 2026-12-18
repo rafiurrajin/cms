@@ -1,5 +1,5 @@
-import db from './database/db';
-import app from './app';
+import db from './database/db.ts';
+import app from './app.ts';
 
 const server = app.listen(3000, () =>
     console.log('running on http://localhost:3000')

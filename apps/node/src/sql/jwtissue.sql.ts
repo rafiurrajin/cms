@@ -1,4 +1,4 @@
-import db from '../database/db';
+import db from '../database/db.ts';
 
 export const getStudent = db.prepare<
     { s_id: number },

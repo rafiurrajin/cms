@@ -1,19 +1,19 @@
 import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.ts';
-import { pubid } from '../src/helpers/id_convert.ts';
+import { getPublicID } from '../src/helpers/idConvert.ts';
 import { jwtkey } from '../src/helpers/getenv.ts';
 import jwt from 'jsonwebtoken';
 
 describe('/std', () => {
     const token =
         'bearer ' +
-        jwt.sign({ type: 'student', s_id: pubid(1) }, jwtkey, {
+        jwt.sign({ type: 'student', s_id: getPublicID(1) }, jwtkey, {
             expiresIn: '20min',
         });
     it('GET std-prof', async () => {
         const r = await request(app)
-            .get('/api/std/prof/' + pubid(1))
+            .get('/api/std/prof/' + getPublicID(1))
             .set('authorization', token);
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual({
@@ -23,22 +23,22 @@ describe('/std', () => {
     });
     it('GET std-enroll', async () => {
         const r = await request(app)
-            .get('/api/std/enrolls/' + pubid(1))
+            .get('/api/std/enrolls/' + getPublicID(1))
             .set('authorization', token);
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual([
             {
                 i_name: 'eusc',
                 c_list: [
-                    { en_id: pubid(1), c_name: 'c1' },
-                    { en_id: pubid(5), c_name: 'c2' },
+                    { en_id: getPublicID(1), c_name: 'c1' },
+                    { en_id: getPublicID(5), c_name: 'c2' },
                 ],
             },
         ]);
     });
     it('GET std-exm', async () => {
         const r = await request(app)
-            .get('/api/std/exm/' + pubid(1))
+            .get('/api/std/exm/' + getPublicID(1))
             .set('authorization', token);
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual([
@@ -53,7 +53,7 @@ describe('/std', () => {
     });
     it('GET std-att', async () => {
         const r = await request(app)
-            .get('/api/std/att/' + pubid(1))
+            .get('/api/std/att/' + getPublicID(1))
             .set('authorization', token);
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual([
@@ -65,7 +65,7 @@ describe('/std', () => {
     });
     it('GET std-pay', async () => {
         const r = await request(app)
-            .get('/api/std/pay/' + pubid(1))
+            .get('/api/std/pay/' + getPublicID(1))
             .set('authorization', token);
         expect(r.statusCode).toBe(200);
         expect(r.body).toEqual([

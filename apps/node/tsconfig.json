@@ -2,7 +2,9 @@
     "extends": "../../tsconfig.base.json",
     "compilerOptions": {
         "allowImportingTsExtensions": true,
-        "noEmit": true
+        "noEmit": true,
+        "module": "nodenext",
+        "moduleResolution": "nodenext"
     },
     "include": ["src", "test", "vitest.config.ts"]
 }
