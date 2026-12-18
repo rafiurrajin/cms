@@ -30,11 +30,11 @@ jwtissue.post('/cookie', async (req, res, next) => {
         user.publicID.length !== 6
     )
         return next(new BadRequestError());
+    const privateID = getPrivateID(user.publicID);
+    if (privateID === null) return next(new UnauthorizedError());
     let r = null;
-    if (user.type === 'student')
-        r = getStudent.get({ s_id: getPrivateID(user.publicID) });
-    else if (user.type === 'institute')
-        r = getInstitute.get({ i_id: getPrivateID(user.publicID) });
+    if (user.type === 'student') r = getStudent.get({ s_id: privateID });
+    if (user.type === 'institute') r = getInstitute.get({ i_id: privateID });
     if (!r) throw new UnauthorizedError();
     if (!(await passwordVerify(user.password, r.phash)))
         return next(new UnauthorizedError());

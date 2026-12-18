@@ -30,3 +30,9 @@ export class NotFoundError extends AppError {
         super(404, message, cause);
     }
 }
+
+export class InternalServerError extends AppError {
+    constructor(message = 'Internal Server Error', cause?: unknown) {
+        super(500, message, cause);
+    }
+}
