@@ -7,9 +7,9 @@ if (process.env.multkey === undefined)
 if (process.env.multinvkey === undefined)
     throw new InternalServerError(undefined, 'multinvkey missing');
 
-export const xorkey = Number(process.env.xorkey);
-export const multkey = Number(process.env.multkey);
-export const multinvkey = Number(process.env.multinvkey);
+const xorkey = Number(process.env.xorkey);
+const multkey = Number(process.env.multkey);
+const multinvkey = Number(process.env.multinvkey);
 
 // Obsfucation
 

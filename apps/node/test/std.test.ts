@@ -2,15 +2,17 @@ import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.ts';
 import { getPublicID } from '../src/helpers/idConvert.ts';
-import { jwtkey } from '../src/helpers/getenv.ts';
-import jwt from 'jsonwebtoken';
+import { jwtSign } from '../src/helpers/jwtConvert.ts';
 
 describe('/std', () => {
     const token =
         'bearer ' +
-        jwt.sign({ type: 'student', s_id: getPublicID(1) }, jwtkey, {
-            expiresIn: '20min',
-        });
+        jwtSign(
+            { type: 'student', s_id: getPublicID(1) },
+            {
+                expiresIn: '20min',
+            }
+        );
     it('GET std-prof', async () => {
         const r = await request(app)
             .get('/api/std/prof/' + getPublicID(1))
