@@ -6,13 +6,7 @@ import { jwtSign } from '../src/helpers/jwtConvert.ts';
 
 describe('/std', () => {
     const token =
-        'bearer ' +
-        jwtSign(
-            { type: 'student', s_id: getPublicID(1) },
-            {
-                expiresIn: '20min',
-            }
-        );
+        'bearer ' + jwtSign({ type: 'student', s_id: getPublicID(1) });
     it('GET std-prof', async () => {
         const r = await request(app)
             .get('/api/std/prof/' + getPublicID(1))
