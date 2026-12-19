@@ -6,11 +6,13 @@ import { verify } from './routers/verify.ts';
 import { jwtissue } from './routers/jwtissue.ts';
 import { errorHandler } from './routers/errorHandler.ts';
 import { NotFoundError } from './errors/error.ts';
+import { admin } from './routers/admin.ts';
 
 // verify skips /api/jwtissue internally
 app.use([express.json(), verify]);
 app.use('/api/jwtissue', jwtissue);
 app.use('/api/std', std);
+app.use('/api/admin', admin);
 
 app.use((_req, _res, next) => next(new NotFoundError()));
 
